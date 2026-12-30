@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#191e20" />
+    <link rel="icon" href="data:," />
+    <title>葡萄园的那一脚 · 河谷旅人</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #191e20;
+        color: #fff6da;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        font-family: system-ui, sans-serif;
+      }
+      main {
+        position: relative;
+        width: min(100vw, 56.25vh);
+        width: min(100vw, 56.25dvh);
+        aspect-ratio: 9/16;
+        overflow: hidden;
+        background: #383b30;
+      }
+      canvas {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #hud {
+        pointer-events: none;
+      }
+      nav {
+        display: flex;
+        position: fixed;
+        z-index: 2;
+        bottom: max(14px, env(safe-area-inset-bottom));
+        align-items: center;
+        background: #19211eee;
+        padding: 5px 8px;
+        border-radius: 32px;
+        gap: 6px;
+        transition: opacity 0.3s;
+      }
+      button,
+      a {
+        font: 500 13px/1 system-ui;
+        color: inherit;
+        padding: 12px 9px;
+        background: none;
+        border: 0;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      #loading {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        background: #242520;
+        letter-spacing: 0.22em;
+        font: 16px serif;
+      }
+      nav.hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <canvas id="scene"></canvas><canvas id="hud"></canvas>
+      <div id="loading">风吹过葡萄园</div>
+    </main>
+    <nav class="hide">
+      <button id="play">暂停</button><button id="again">重播</button><button id="audio">开声音</button
+      ><button id="rate">1×</button><a id="switch" href="?study">看动作</a>
+    </nav>
+    <script src="./scene.js"></script>
+  </body>
+</html>
