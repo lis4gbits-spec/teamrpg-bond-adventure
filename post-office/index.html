@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#16392e">
+<link rel="icon" href="data:,">
+<title>候鸟邮局 · 晴风谷的回信</title>
+<style>
+ *{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+ html,body{margin:0;height:100%;overflow:hidden;background:#102d2c}
+ body{display:grid;place-items:center;background:radial-gradient(ellipse at 48% 33%,#416d53,#183c34 55%,#0b2626)}
+ main{position:relative;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;overflow:hidden;box-shadow:0 0 86px #061d2290;touch-action:none;background:#8bc955}
+ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+ button{position:absolute;cursor:pointer;background:transparent;border:none;padding:0;color:transparent;outline-offset:-4px;border-radius:22px;touch-action:manipulation}
+ button:focus-visible{outline:3px solid #fff6b2}
+ #speed{top:1.5%;right:11.6%;width:13%;height:5.8%}
+ #pause{top:1.5%;right:1.5%;width:10%;height:5.8%}
+ #audio{top:1.5%;right:24.8%;width:10%;height:5.8%}
+ #restart,#resume{left:20%;width:60%;height:8.8%}
+ #restart{top:69%}#resume{top:50%}
+ button[hidden]{display:none}
+ body{height:100dvh}
+ #loading{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:16px;background:radial-gradient(ellipse at 50% 38%,#376a56,#13373a 76%);color:#fff1c9;font:600 17px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;text-align:center}
+ #loading::before{content:"";width:32px;height:32px;border:2px solid #f7de8a4a;border-top-color:#ffdf88;border-radius:50%;animation:spin .95s linear infinite}
+ @keyframes spin{to{transform:rotate(360deg)}}
+ #loading.failed::before{display:none}
+ #loading a{color:#ffe3a7}
+</style>
+</head>
+<body><main aria-label="候鸟邮局，晴风谷的回信">
+<canvas id="scene" width="720" height="1280"></canvas>
+<canvas id="hud" width="720" height="1280"></canvas>
+<button id="audio" aria-label="开启声音"></button>
+<button id="speed" aria-label="切换倍速"></button>
+<button id="pause" aria-label="暂停战斗"></button>
+<button id="restart" aria-label="再来一局" hidden></button>
+<button id="resume" aria-label="继续冒险" hidden></button>
+<div id="loading" role="status">正在展开晴风谷的地图…</div>
+<button id="team" aria-label="调整队伍" style="left:20%;width:60%;height:8.5%" hidden></button></main>
+<script>
+function showStartError(){
+  const status = document.getElementById('loading')
+  if(!status) return
+  status.className='failed'
+  status.innerHTML='加载中断，请用 Safari 或 Chrome 打开。<a href="">重新加载</a>'
+}
+window.addEventListener('error',showStartError)
+window.addEventListener('unhandledrejection',showStartError)
+</script>
+<script src="./game.js?v=myad1er3" onerror="showStartError()"></script></body></html>
+
+
